@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maheshkumar Sundaram — Lead Computer Scientist, Software Development</title>
+<meta name="description" content="Maheshkumar Sundaram builds and leads clinical software in NHS medical physics: workflow automation, quality-managed scripting and open-source tooling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #EEF2F4;
+    --ink: #14233A;
+    --muted: #55657A;
+    --rule: #C9D3DB;
+    --dose: #B8336A;      /* the one warm accent: the prescription isodose line */
+    --contour: #6E8AA6;
+    --sans: "Schibsted Grotesk", system-ui, sans-serif;
+    --serif: "Newsreader", Georgia, serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #101A27;
+      --ink: #E4EBF1;
+      --muted: #97A7B8;
+      --rule: #2A3A4D;
+      --dose: #E2679A;
+      --contour: #4F6A86;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.1875rem/1.6 var(--serif);
+  }
+  a { color: inherit; text-decoration-color: var(--dose); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+  a:hover { color: var(--dose); }
+  :focus-visible { outline: 2px solid var(--dose); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* Hero */
+  header.hero {
+    position: relative;
+    min-height: 88vh;
+    display: grid;
+    align-items: end;
+    padding: 4rem 0 4.5rem;
+    overflow: hidden;
+    border-bottom: 1px solid var(--rule);
+  }
+  .isodose {
+    position: absolute;
+    right: -20vw; top: -10vh;
+    width: min(78vw, 900px);
+    height: auto;
+    pointer-events: none;
+  }
+  .isodose path { fill: none; stroke: var(--contour); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+  .isodose .rx { stroke: var(--dose); stroke-width: 2.4; }
+  .isodose .ptv { fill: var(--dose); fill-opacity: .08; stroke: var(--ink); stroke-dasharray: 4 4; stroke-width: 1; }
+  .isodose text { font: 500 11px var(--sans); fill: var(--muted); }
+  .isodose .rx-label { fill: var(--dose); }
+  .hero-text { position: relative; width: 100%; }
+  .lede, .role { text-shadow: 0 0 6px var(--paper), 0 0 12px var(--paper); }
+  h1 {
+    font: 800 clamp(3rem, 9vw, 7.25rem)/0.92 var(--sans);
+    letter-spacing: -0.035em;
+    margin: 0 0 1.75rem;
+  }
+  .role {
+    font: 500 clamp(1.15rem, 2vw, 1.4rem)/1.35 var(--sans);
+    margin: 0 0 1rem;
+  }
+  .lede { max-width: 36rem; color: var(--muted); margin: 0 0 2rem; }
+  .links { display: flex; flex-wrap: wrap; gap: .75rem 1.75rem; font: 500 1rem var(--sans); list-style: none; padding: 0; margin: 0; }
+
+  /* Sections */
+  section { padding: 5rem 0; border-bottom: 1px solid var(--rule); }
+  .grid { display: grid; grid-template-columns: 14rem 1fr; gap: 2rem 3rem; }
+  h2 {
+    font: 700 1.5rem/1.2 var(--sans);
+    letter-spacing: -0.01em;
+    margin: 0;
+    position: sticky; top: 2rem; align-self: start;
+  }
+  h3 { font: 700 1.3rem/1.25 var(--sans); margin: 0 0 .4rem; letter-spacing: -0.01em; }
+  p { margin: 0 0 1rem; max-width: 40rem; }
+  .meta { font: 400 .95rem/1.4 var(--sans); color: var(--muted); margin: 0 0 .75rem; }
+
+  .work { display: grid; gap: 3rem; }
+  .work article { max-width: 42rem; }
+  .work .featured h3 { font-size: 1.75rem; }
+  .facts { font: 400 1rem/1.5 var(--sans); padding-left: 1.1rem; margin: .5rem 0 0; color: var(--muted); max-width: 40rem; }
+  .facts li { margin-bottom: .3rem; }
+  .facts li::marker { color: var(--dose); }
+
+  .timeline { list-style: none; padding: 0; margin: 0; }
+  .timeline li { display: grid; grid-template-columns: 8rem 1fr; gap: 1.5rem; padding: 0 0 2rem; }
+  .timeline time { font: 500 1rem/1.9 var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2rem 2.5rem; }
+  .skills h3 { font-size: 1.05rem; }
+  .skills p { font: 400 1rem/1.55 var(--sans); color: var(--muted); }
+
+  footer { padding: 3rem 0 4rem; font: 400 .95rem var(--sans); color: var(--muted); }
+
+  @media (max-width: 760px) {
+    body { font-size: 1.0625rem; }
+    .grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    h2 { position: static; }
+    .timeline li { grid-template-columns: 1fr; gap: .1rem; }
+    .isodose { right: -55vw; top: -6vh; width: 130vw; opacity: .4; }
+    header.hero { min-height: 80vh; }
+  }
+  @media print {
+    .isodose { display: none; }
+    header.hero { min-height: 0; padding: 1rem 0; }
+    section { padding: 1.5rem 0; break-inside: avoid; }
+    h2 { position: static; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="isodose" viewBox="0 0 600 600" aria-hidden="true">
+    <!-- Isodose-style contours around a dashed target volume -->
+    <g transform="translate(300 300)">
+      <path d="M-250,-40 C-245,-190 -80,-265 60,-250 C210,-235 275,-120 262,20 C250,170 120,262 -30,255 C-170,248 -255,110 -250,-40Z"/>
+      <path transform="scale(.82) rotate(-4)" d="M-250,-40 C-245,-190 -80,-265 60,-250 C210,-235 275,-120 262,20 C250,170 120,262 -30,255 C-170,248 -255,110 -250,-40Z"/>
+      <path transform="scale(.65) rotate(-9)" d="M-250,-40 C-245,-190 -80,-265 60,-250 C210,-235 275,-120 262,20 C250,170 120,262 -30,255 C-170,248 -255,110 -250,-40Z"/>
+      <path class="rx" transform="scale(.47) rotate(-14)" d="M-250,-40 C-245,-190 -80,-265 60,-250 C210,-235 275,-120 262,20 C250,170 120,262 -30,255 C-170,248 -255,110 -250,-40Z"/>
+      <path class="ptv" d="M-95,-20 C-90,-80 -30,-105 25,-98 C85,-90 108,-40 100,15 C92,70 40,100 -15,96 C-70,92 -98,40 -95,-20Z"/>
+      <text x="168" y="-212">30%</text>
+      <text x="140" y="-168">50%</text>
+      <text x="116" y="-128">80%</text>
+      <text class="rx-label" x="96" y="-92">95%</text>
+    </g>
+  </svg>
+
+  <div class="wrap hero-text">
+    <h1>Maheshkumar<br>Sundaram</h1>
+    <p class="role">Lead Computer Scientist, Software Development<br>Clinical Scientific Computing, University Hospital Southampton</p>
+    <p class="lede">I build and lead clinical software in NHS medical physics: tools that automate planning workflows, put scripts under proper quality control, and hold up in routine clinical use.</p>
+    <ul class="links">
+      <!-- TODO: add your email address -->
+      <li><a href="mailto:you@example.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/maheshkumar-sundaram/">LinkedIn</a></li>
+      <li><a href="https://orcid.org/0009-0001-2684-2009">ORCID</a></li>
+      <li><a href="https://github.com/MaheshkumarSundaram">GitHub</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section id="work">
+    <div class="wrap grid">
+      <h2>Selected work</h2>
+      <div class="work">
+        <article class="featured">
+          <h3>ARTEMIS®</h3>
+          <p class="meta">Lead developer · in routine clinical use</p>
+          <p>A web-based orchestration platform that automates radiotherapy treatment planning. Workflows are modelled in BPMN and run on an open-source process engine, so planning steps are visible, repeatable and auditable.</p>
+          <ul class="facts">
+            <li>Engineered the Sails.js back end and the data layer across MySQL and MongoDB</li>
+            <li>Shipped successive releases into clinical use, adding querying, brachytherapy integration and better error handling</li>
+            <li>Published in <cite>Clinical Oncology</cite> (2026); see <a href="#publications">Publications</a></li>
+          </ul>
+        </article>
+
+        <article>
+          <h3>Open-source: bpmn-server and bpmn-web</h3>
+          <p class="meta">Upstream contributor</p>
+          <p>Authored major pull requests modernising the engine that powers Artemis to v3: a full ES-module migration across around 160 source files, Node 20+, a MongoDB driver rewrite, Express 5 and Mongoose 9.</p>
+          <ul class="facts">
+            <li>Fixed engine bugs in class-field initialisation and cross-pool message flows</li>
+            <li>Hardened security: path-traversal fix, fail-closed auth, rate limiting, graceful shutdown and health checks</li>
+          </ul>
+          <!-- TODO: link your merged PRs -->
+          <p><a href="https://github.com/bpmnServer/bpmn-server">See the project on GitHub</a></p>
+        </article>
+
+        <article>
+          <h3>Quality management for clinical scripting</h3>
+          <p class="meta">Design lead</p>
+          <p>A lightweight quality system for Python scripts in a treatment planning system, built entirely on Git. Scripts are classed by risk according to what they change and what decisions their output informs, and review effort scales to match.</p>
+          <ul class="facts">
+            <li>Pull requests serve as the controlled record, replacing paper signature forms</li>
+            <li>CI enforces per-class approvals; releases are checksum-verified and roll back in one step</li>
+            <li>A plain-language walkthrough so clinical users who don't know Git can take part</li>
+          </ul>
+        </article>
+
+        <article>
+          <h3>TCAS: Task Allocation and Coordination System</h3>
+          <p class="meta">Co-lead · NIHR award, 2025–26</p>
+          <p>A rota and competency system that replaced manual tracking of who is trained, signed off and available for each clinical task.</p>
+        </article>
+
+        <article>
+          <h3>Pinn2Dicom</h3>
+          <p class="meta">Lead developer</p>
+          <p>Converts legacy Pinnacle treatment planning data into standard DICOM so historical plans remain usable for research and continuity of care.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap grid">
+      <h2>Experience</h2>
+      <ol class="timeline" reversed>
+        <li>
+          <time datetime="2026-10">2026 – now</time>
+          <div>
+            <h3>Lead Computer Scientist, Software Development</h3>
+            <p class="meta">Clinical Scientific Computing, University Hospital Southampton NHS FT</p>
+            <p>Lead software development across the service: setting procedures for the software lifecycle under an ISO 13485 quality management system, planning and estimating delivery, and staying hands-on with architecture and code.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2021-09">2021 – 2026</time>
+          <div>
+            <h3>Software Engineer</h3>
+            <p class="meta">Clinical Scientific Computing, University Hospital Southampton NHS FT</p>
+            <p>Designed and built bespoke clinical software for medical physics, leading Artemis, Pinn2Dicom and the scripting quality system, and co-leading TCAS. Set up infrastructure and technical support for AI projects with SEPnet and MSc students.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2020-08">2020 – 2021</time>
+          <div>
+            <h3>Research Assistant, AI Software Engineering and Data Science</h3>
+            <p class="meta">Department of Computer Science, University of Reading</p>
+            <p>Machine learning research and software engineering, including work on fraud detection for fintech applications.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2017-07">2017 – 2019</time>
+          <div>
+            <h3>Junior Engineer, Development</h3>
+            <p class="meta">Infoview Technologies, Chennai</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap grid">
+      <h2>Education</h2>
+      <ol class="timeline" reversed>
+        <li>
+          <time datetime="2019-09">2019 – 2020</time>
+          <div>
+            <h3>MSc Data Science</h3>
+            <p class="meta">School of Informatics, University of Edinburgh</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2013-08">2013 – 2017</time>
+          <div>
+            <h3>BTech Information Technology</h3>
+            <p class="meta">Bannari Amman Institute of Technology, Tamil Nadu</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="publications">
+    <div class="wrap grid">
+      <h2>Publications</h2>
+      <div class="work">
+        <article>
+          <h3><a href="https://doi.org/10.1016/j.clon.2026.104357">ARTEMIS®: A web-based orchestration system for automating radiotherapy planning workflows</a></h3>
+          <p class="meta">Zheleva L, <strong>Sundaram M</strong>, Shenston J, Cireaşă G, Ward M, Crăciun V. <cite>Clinical Oncology</cite>, 2026.</p>
+        </article>
+        <article>
+          <h3><a href="https://doi.org/10.3390/s21051594">Follow the trail: machine learning for fraud detection in fintech applications</a></h3>
+          <p class="meta">Stojanović B, Božić J, Hofer-Schmitz K, Nahrgang K, Weber A, Badii A, <strong>Sundaram M</strong>, Jordan E, Runevic J. <cite>Sensors</cite> 21(5), 2021.</p>
+        </article>
+        <p class="meta"><a href="https://orcid.org/0009-0001-2684-2009">Full record on ORCID</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap grid">
+      <h2>What I work with</h2>
+      <div class="skills">
+        <div>
+          <h3>Engineering</h3>
+          <p>JavaScript and TypeScript, Node.js, Sails.js, Express, React, Python. MySQL, MongoDB. BPMN workflow engines. Machine learning and data science.</p>
+        </div>
+        <div>
+          <h3>Clinical and imaging</h3>
+          <p>DICOM and DICOM-RT, treatment planning system scripting, data conversion from legacy planning systems.</p>
+        </div>
+        <div>
+          <h3>Quality and lifecycle</h3>
+          <p>ISO 13485 software lifecycle, risk management, requirements and design control, release and change control, CI as evidence.</p>
+        </div>
+        <div>
+          <h3>Leadership</h3>
+          <p>Planning and estimation, technical mentoring, recruitment, working across clinical, academic and IT teams.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap grid">
+      <h2>Get in touch</h2>
+      <div>
+        <p>I'm happy to talk about clinical software, quality-managed development in the NHS, or collaboration on open-source tooling for medical physics.</p>
+        <p><a href="mailto:you@example.com">you@example.com</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Views here are my own. Last updated December 2026.</div>
+</footer>
+
+</body>
+</html>
